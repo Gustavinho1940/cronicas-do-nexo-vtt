@@ -1,0 +1,547 @@
+/* =================================================================
+   1. VARIÁVEIS GLOBAIS E RESET
+   ================================================================= */
+   :root {
+    /* Paleta de Cores Aprimorada */
+    --color-background: #121212;
+    --color-surface: #1e1e1e;
+    --color-surface-light: #2a2a2a;
+    --color-border: #3a3a3a;
+    --color-text: #e0e0e0;
+    --color-text-secondary: #a0a0a0;
+    --color-primary: #8a3ffc;
+    --color-primary-hover: #9d63fd;
+    --color-error: #ff6b6b;
+    --color-success: #2ecc71;
+    --color-accent-1: #03dac6; /* Ciano vibrante */
+    --color-accent-2: #ff0266; /* Rosa/Magenta elétrico */
+
+    /* Tipografia e Métricas */
+    --font-main: 'Roboto', sans-serif;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    --header-height: 70px;
+}
+
+/* Reset Padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo da Barra de Rolagem */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* =================================================================
+   2. ESTILOS GERAIS DO BODY E ELEMENTOS HTML
+   ================================================================= */
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+}
+
+/* =================================================================
+   3. LAYOUT PRINCIPAL (HEADER, MAIN, FOOTER)
+   ================================================================= */
+#main-header {
+    background-color: var(--color-surface);
+    padding: 0 2rem;
+    height: var(--header-height);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+#main-header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+#main-header .logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+}
+
+#main-header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+#main-header nav ul li a {
+    font-weight: 700;
+    color: var(--color-text);
+    padding: 0.5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s ease;
+}
+
+#main-header nav ul li a:hover {
+    color: var(--color-primary-hover);
+    border-bottom-color: var(--color-primary-hover);
+}
+
+#app {
+    flex-grow: 1;
+    width: 100%;
+}
+
+#main-footer {
+    background-color: var(--color-surface);
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+}
+
+/* =================================================================
+   4. COMPONENTES REUTILIZÁVEIS (BOTÕES, CARDS, FORMULÁRIOS)
+   ================================================================= */
+.btn {
+    display: inline-block;
+    background-image: linear-gradient(45deg, var(--color-primary) 0%, var(--color-primary-hover) 100%);
+    color: white;
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(138, 63, 252, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 7px 20px rgba(138, 63, 252, 0.5);
+    color: white;
+}
+
+.card {
+    background-color: var(--color-surface);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    color: var(--color-text);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(138, 63, 252, 0.3);
+}
+
+/* =================================================================
+   5. PÁGINA INICIAL REVITALIZADA E ANIMADA
+   ================================================================= */
+.home-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 6rem 1rem;
+    background-image: linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)), url('../assets/images/hero-background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    border-radius: var(--border-radius);
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    margin-bottom: 1rem;
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+}
+
+.features-intro {
+    text-align: center;
+    padding: 4rem 1rem;
+}
+
+.features-intro h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.feature-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+.feature-showcase:nth-child(odd) {
+    direction: rtl;
+}
+
+.feature-showcase:nth-child(odd) > * {
+    direction: ltr;
+}
+
+.feature-image img {
+    width: 100%;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.feature-text h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.feature-text .icon {
+    font-size: 1.5rem;
+}
+
+/* Animações de Entrada */
+.animate-on-scroll {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.animate-on-scroll.fade-in-up {
+    transform: translateY(50px);
+}
+.animate-on-scroll.fade-in-left {
+    transform: translateX(-50px);
+}
+.animate-on-scroll.fade-in-right {
+    transform: translateX(50px);
+}
+.animate-on-scroll.is-visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* =================================================================
+   6. COMPONENTES DE AUTENTICAÇÃO E DASHBOARD
+   ================================================================= */
+.social-btn {
+    padding: 0.8rem;
+    border-radius: 5px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-light);
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s;
+}
+
+.social-btn:hover {
+    background-color: var(--color-border);
+}
+
+.social-btn .fab {
+    font-size: 1.2rem;
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: var(--color-text-secondary);
+    margin: 1.5rem 0;
+}
+
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.divider:not(:empty)::before {
+    margin-right: .25em;
+}
+
+.divider:not(:empty)::after {
+    margin-left: .25em;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    width: 100%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.empty-state-card {
+    background-color: var(--color-surface-light);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.empty-state-card i {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+}
+
+.empty-state-card p {
+    color: var(--color-text-secondary);
+    max-width: 80%;
+}
+
+/* =================================================================
+   7. COMPONENTES ESPECÍFICOS (MODAIS, JANELAS FLUTUANTES)
+   ================================================================= */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--color-surface);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: var(--box-shadow);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 1rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--color-text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: var(--color-text);
+}
+
+.floating-window {
+    position: absolute;
+    display: none;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    z-index: 10;
+    min-width: 300px;
+    resize: both;
+    overflow: hidden;
+}
+
+.window-header {
+    background-color: var(--color-primary);
+    padding: 0.6rem 1rem;
+    cursor: move;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+.window-close-btn {
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.window-content {
+    padding: 1rem;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+/* =================================================================
+   8. D20 INTERATIVO E EFEITOS
+   ================================================================= */
+#d20-interactive-container {
+    position: fixed;
+    width: 50px;
+    height: 50px;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    color: rgba(224, 224, 224, 0.5);
+    font-size: 50px;
+    cursor: pointer;
+    transition: opacity 0.5s ease, color 0.5s ease, font-size 0.3s ease;
+    will-change: transform;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    -webkit-user-select: none;
+    user-select: none;
+}
+#d20-interactive-container:hover {
+    color: rgba(255, 255, 255, 0.8);
+}
+#d20-interactive-container.rolling {
+    animation: spin 0.5s linear infinite;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-accent-1);
+    text-shadow: 0 0 10px var(--color-accent-1);
+}
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    z-index: 10000;
+    pointer-events: none;
+    animation: fly 1s ease-out forwards;
+}
+@keyframes fly {
+    to { 
+        transform: translate(var(--x-end), var(--y-end)); 
+        opacity: 0; 
+    }
+}
+
+/* =================================================================
+   9. UTILITÁRIOS E MENSAGENS
+   ================================================================= */
+.loading-spinner {
+    border: 4px solid var(--color-border);
+    border-top: 4px solid var(--color-primary);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.message {
+    margin-top: 1rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.message.error {
+    color: var(--color-error);
+}
+
+.message.success {
+    color: var(--color-success);
+}
